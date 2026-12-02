@@ -83,6 +83,32 @@ All three graph models improved on average relative to their earlier fixed-20 ru
 
 The [complete learning histories and metrics](reports/learning_summary.json) are retained in the repository.
 
+## AttentiveFP feature ablation
+
+A 2 × 2 factorial feature-masking study investigates the contribution of explicit atom and bond descriptors within the same AttentiveFP architecture.
+
+| Variant | Atom features | Bond features |
+| --- | --- | --- |
+| Full | All 21 channels | All 7 channels |
+| No bond features | All 21 channels | Zero-masked |
+| Element only | Element identity (10 channels); others zero-masked | All 7 channels |
+| Both masked | Element identity; others zero-masked | Zero-masked |
+
+Atom identity includes nine predefined elements and an unknown category. The masked atom channels describe degree, formal charge, aromaticity, ring membership and hydrogen count. Bond channels encode bond type, conjugation and ring membership. All variants retain the same graph connectivity, tensor dimensions, parameter count and labels. Masking bond features does not remove edges, and some masked information may still be inferred from topology or the remaining atom/bond features.
+
+All four variants are retrained from scratch on each of the ten original scaffold holdouts with 80 fixed epochs and three paired model seeds (42, 43 and 44): 120 fits in total. The 80-epoch budget is informed by the earlier exploratory duration experiment and held constant here. CPU training uses one thread and deterministic PyTorch operations. No test-based model or variant selection is performed in this experiment. Aggregation averages training seeds within each split before computing the mean and sample SD across splits. Paired differences are computed relative to the full-feature variant, with a descriptive factorial interaction contrast.
+
+The test partitions have been inspected in earlier experiments, so this is exploratory; a fresh dataset is needed for confirmatory evaluation. Zero masking tests the value of information in these input channels under fixed settings, not the causal importance of individual chemical properties.
+
+```bash
+for i in {0..9}; do
+  python scripts/ablation.py --split "$i" --output "results/ablation-$i.json"
+done
+python scripts/aggregate_ablation.py --input results --output results
+```
+
+The [ablation workflow](.github/workflows/ablation.yml) executes the experiment and stores per-seed scores, paired contrasts and plots. The [current run](https://github.com/admukhortikova/molecular-graph-learning/actions/runs/46921260208) has been submitted; numerical results are pending verification.
+
 ## Limitations
 
 Fixed settings do not establish optimal architecture performance. GCN and GIN do not use explicit bond attributes, unlike AttentiveFP, so the comparison mixes architectural and feature differences. The models do not use conformers or stereochemical atom features. Repeated scaffold holdouts overlap, and the observed standard deviations are not confidence intervals. No external dataset is used. Average precision depends on class prevalence. Results on BACE do not imply performance on unrelated targets or prospective screening.
