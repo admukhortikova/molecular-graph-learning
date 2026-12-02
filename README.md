@@ -32,7 +32,23 @@ The [Actions workflow](.github/workflows/benchmark.yml) executes the ten splits 
 
 ## Results
 
-Full benchmark pending successful execution. No estimated scores are reported.
+The [completed benchmark run](https://github.com/admukhortikova/molecular-graph-learning/actions/runs/46918748121) evaluated all ten holdouts (1,513 unique molecules). All five graph tests passed in each training job. The reported values are mean ± sample standard deviation.
+
+| Model | ROC-AUC | Average precision |
+| --- | ---: | ---: |
+| Random Forest | 0.881 ± 0.017 | 0.837 ± 0.033 |
+| GCN | 0.691 ± 0.035 | 0.608 ± 0.091 |
+| GIN | 0.754 ± 0.029 | 0.650 ± 0.076 |
+| AttentiveFP | 0.790 ± 0.029 | 0.729 ± 0.046 |
+| Class prior | 0.500 ± 0.000 | 0.437 ± 0.067 |
+
+Random Forest outperformed all graph models under the prespecified settings. AttentiveFP had the highest mean performance among the graph models. This comparison does not establish that fingerprints are universally superior: the dataset is small, the graph models use fixed short training schedules, and the input features differ. An independent validation protocol would be needed to tune architectures and training duration without using the test sets.
+
+![ROC-AUC by holdout](figures/roc_auc.svg)
+
+![Average precision by holdout](figures/average_precision.svg)
+
+The [full per-split records](reports/summary.json) and [CSV table](reports/per_split.csv) are retained in the repository. The SVG plots are drawn from these verified run records; the workflow also produces PNG plots in its result artifact.
 
 ## Limitations
 
