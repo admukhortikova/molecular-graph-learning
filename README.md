@@ -147,7 +147,44 @@ done
 python scripts/aggregate_bbbp.py --input results --output results
 ```
 
-The [BBBP workflow](.github/workflows/bbbp.yml) automatically runs the experiment and aggregates per-seed records, paired ablation effects and plots. The [submitted run](https://github.com/admukhortikova/molecular-graph-learning/actions/runs/46927395099) is pending verification; no numerical BBBP results are reported yet.
+The [BBBP workflow](.github/workflows/bbbp.yml) automatically runs the experiment and aggregates per-seed records, paired ablation effects and plots. The [completed run](https://github.com/admukhortikova/molecular-graph-learning/actions/runs/46927395099) successfully executed all 210 model fits and aggregation. All 14 tests passed in each training job. Of 2,050 source rows, 1,965 unique labeled molecules remained after cleaning; 1,500 were positive (76.3%). Test sizes ranged from 331 to 546 molecules, and positive prevalence from 70.5% to 84.3%. Means ± sample SD across ten splits are reported after averaging three model seeds within each split.
+
+### Model comparison
+
+| Variant | ROC-AUC | Average precision |
+| --- | ---: | ---: |
+| Random Forest | 0.904 ± 0.027 | 0.961 ± 0.014 |
+| GCN | 0.877 ± 0.028 | 0.946 ± 0.018 |
+| GIN | 0.899 ± 0.015 | 0.958 ± 0.010 |
+| AttentiveFP | 0.907 ± 0.018 | 0.961 ± 0.013 |
+| Class prior | 0.500 ± 0.000 | 0.765 ± 0.046 |
+
+AttentiveFP and Random Forest were close: paired AttentiveFP-minus-RF mean differences were 0.0028 ROC-AUC and 0.0002 AP, with split SDs 0.0142 and 0.0114, respectively. These descriptive results do not establish superiority or equivalence. The BACE Random Forest advantage does not clearly replicate on BBBP.
+
+![BBBP model comparison ROC-AUC](figures/bbbp_models_roc_auc.svg)
+
+![BBBP model comparison AP](figures/bbbp_models_average_precision.svg)
+
+### Feature ablation
+
+| Variant | ROC-AUC | Average precision |
+| --- | ---: | ---: |
+| AttentiveFP | 0.907 ± 0.018 | 0.961 ± 0.013 |
+| No bond features | 0.906 ± 0.015 | 0.961 ± 0.012 |
+| Element only | 0.868 ± 0.027 | 0.944 ± 0.016 |
+| Both masked | 0.868 ± 0.027 | 0.943 ± 0.016 |
+
+With full atom features, explicit bond masking changed mean ROC-AUC by -0.0008 and AP by 0.0002. Masking supplementary atom channels while retaining bond features reduced mean ROC-AUC by 0.039 and AP by 0.017. Both contrasts qualitatively replicate BACE: extra atom channels were useful on every split, while explicit bond channels had little marginal average contribution when full atom descriptors remained. Topology was retained throughout, and these results do not establish individual feature importance.
+
+![BBBP ablation ROC-AUC](figures/bbbp_ablation_roc_auc.svg)
+
+![BBBP ablation AP](figures/bbbp_ablation_average_precision.svg)
+
+The [JSON report](reports/bbbp_summary.json) retains the complete scores and paired contrasts; the [CSV](reports/bbbp_per_seed.csv) contains all 240 score rows (210 fitted models and 30 class-prior records). Higher BBBP AP is not evidence of a universally easier task or improved model quality: the average positive test prevalence was 0.765, compared with 0.437 for BACE. The protocols and endpoints also differ.
+
+### Overall conclusions
+
+Across the two public datasets, model rankings depend on the prediction task and training protocol; a strong fingerprint baseline remains essential. Longer training improved GNN scores on BACE under the exploratory validation-selected policy. Supplementary atom descriptors contributed more than explicit bond channels under the fixed AttentiveFP masking protocol on both datasets. These are descriptive benchmark observations, not claims of prospective drug discovery performance.
 
 ## Limitations
 

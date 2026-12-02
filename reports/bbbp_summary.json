@@ -1,0 +1,1468 @@
+{
+  "run_id": 46927395099,
+  "raw_rows": 2050,
+  "n_total": 1965,
+  "n_positive": 1500,
+  "summary": {
+    "random_forest": {
+      "roc_auc": {
+        "mean": 0.9041956880135095,
+        "std": 0.027185841399760248,
+        "min": 0.863961005834284,
+        "max": 0.9345526636338777
+      },
+      "average_precision": {
+        "mean": 0.9610884080928417,
+        "std": 0.014109059862505923,
+        "min": 0.9373638153496281,
+        "max": 0.9816117712539246
+      }
+    },
+    "gcn": {
+      "roc_auc": {
+        "mean": 0.8767781823899516,
+        "std": 0.02762283681580591,
+        "min": 0.8239558115591175,
+        "max": 0.9110541183467142
+      },
+      "average_precision": {
+        "mean": 0.9460132661779739,
+        "std": 0.017889203959344253,
+        "min": 0.9153456915003867,
+        "max": 0.9713807522340242
+      }
+    },
+    "gin": {
+      "roc_auc": {
+        "mean": 0.8987406564255871,
+        "std": 0.015034545381604071,
+        "min": 0.8738347798135648,
+        "max": 0.9208519179304192
+      },
+      "average_precision": {
+        "mean": 0.9583041992184802,
+        "std": 0.009922241882898274,
+        "min": 0.9402762755635736,
+        "max": 0.970193287535452
+      }
+    },
+    "attentivefp": {
+      "roc_auc": {
+        "mean": 0.9069493729862247,
+        "std": 0.01837887688865143,
+        "min": 0.8755785920925748,
+        "max": 0.9260342394533572
+      },
+      "average_precision": {
+        "mean": 0.9612928406194021,
+        "std": 0.013485281301354311,
+        "min": 0.9403621268907919,
+        "max": 0.978683432830114
+      }
+    },
+    "class_prior": {
+      "roc_auc": {
+        "mean": 0.5,
+        "std": 0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "average_precision": {
+        "mean": 0.765385012929139,
+        "std": 0.045696707607954364,
+        "min": 0.7047353760445683,
+        "max": 0.8434782608695652
+      }
+    },
+    "no_bond_features": {
+      "roc_auc": {
+        "mean": 0.9061205013632143,
+        "std": 0.01536888734224477,
+        "min": 0.8833011893281904,
+        "max": 0.9239170969592657
+      },
+      "average_precision": {
+        "mean": 0.9614636226340227,
+        "std": 0.012180319832221847,
+        "min": 0.9450679664132048,
+        "max": 0.9761434746469609
+      }
+    },
+    "element_only": {
+      "roc_auc": {
+        "mean": 0.867854855359971,
+        "std": 0.027416730040292117,
+        "min": 0.8267298200435329,
+        "max": 0.9005621332502467
+      },
+      "average_precision": {
+        "mean": 0.9442271059954923,
+        "std": 0.015908987911699944,
+        "min": 0.914233886921965,
+        "max": 0.9651214016603281
+      }
+    },
+    "element_only_no_bonds": {
+      "roc_auc": {
+        "mean": 0.8683381661598499,
+        "std": 0.02710702608313921,
+        "min": 0.8323529411764706,
+        "max": 0.9158812379913798
+      },
+      "average_precision": {
+        "mean": 0.943264805987696,
+        "std": 0.015514528484507007,
+        "min": 0.918018948261175,
+        "max": 0.9628647966361417
+      }
+    }
+  },
+  "paired_ablation": {
+    "roc_auc": {
+      "no_bond_features": {
+        "mean": -0.0008288716230102633,
+        "std": 0.006652610359226537,
+        "min": -0.011147660818713434,
+        "max": 0.007722597235615525
+      },
+      "element_only": {
+        "mean": -0.03909451762625362,
+        "std": 0.01213009595276925,
+        "min": -0.06407615193598826,
+        "max": -0.019616243443942416
+      },
+      "element_only_no_bonds": {
+        "mean": -0.03861120682637472,
+        "std": 0.013682476605414601,
+        "min": -0.04880952380952375,
+        "max": -0.004297138702809344
+      }
+    },
+    "average_precision": {
+      "no_bond_features": {
+        "mean": 0.00017078201462055186,
+        "std": 0.003106602208887804,
+        "min": -0.004872094255806925,
+        "max": 0.004957508770281227
+      },
+      "element_only": {
+        "mean": -0.01706573462391,
+        "std": 0.007136972351694503,
+        "min": -0.02818769852759928,
+        "max": -0.007357141089021857
+      },
+      "element_only_no_bonds": {
+        "mean": -0.018028034631705946,
+        "std": 0.008858335973788375,
+        "min": -0.037282581850056395,
+        "max": -0.003178904144344852
+      }
+    }
+  },
+  "paired_attentivefp_minus_rf": {
+    "roc_auc": {
+      "mean": 0.002753684972715198,
+      "std": 0.014187967142238389,
+      "positive": 5,
+      "negative": 5
+    },
+    "average_precision": {
+      "mean": 0.0002044325265602498,
+      "std": 0.011385388939532162,
+      "positive": 5,
+      "negative": 5
+    }
+  },
+  "splits": [
+    {
+      "dataset": "MoleculeNet BBBP",
+      "split": 0,
+      "split_seed": 42,
+      "epochs": 80,
+      "raw_rows": 2050,
+      "n_total": 1965,
+      "n_positive": 1500,
+      "n_train": 1602,
+      "n_test": 363,
+      "test_prevalence": 0.7713498622589532,
+      "n_train_scaffolds": 816,
+      "n_test_scaffolds": 204,
+      "data_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+      "test_smiles_sha256": "f92648dca010964d0e71ab270070c19dc1480cd6b61549badb5fd34d0aa27b69",
+      "runs": [
+        {
+          "model_seed": 42,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.8952452667814115,
+              "average_precision": 0.9620237406109174
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7713498622589532
+            },
+            "gcn": {
+              "roc_auc": 0.8903829604130808,
+              "average_precision": 0.9620573669305719
+            },
+            "gin": {
+              "roc_auc": 0.9185671256454389,
+              "average_precision": 0.975093409202632
+            },
+            "attentivefp": {
+              "roc_auc": 0.9145223752151462,
+              "average_precision": 0.9712868611023062
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9206755593803786,
+              "average_precision": 0.9745542803441045
+            },
+            "element_only": {
+              "roc_auc": 0.8812607573149742,
+              "average_precision": 0.9542113637671152
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8700731497418244,
+              "average_precision": 0.9353485676606037
+            }
+          }
+        },
+        {
+          "model_seed": 43,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.9033777969018933,
+              "average_precision": 0.9655851903610848
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7713498622589532
+            },
+            "gcn": {
+              "roc_auc": 0.876656626506024,
+              "average_precision": 0.9549579541793338
+            },
+            "gin": {
+              "roc_auc": 0.9108218588640276,
+              "average_precision": 0.9701496419287028
+            },
+            "attentivefp": {
+              "roc_auc": 0.9175344234079174,
+              "average_precision": 0.9717815914846949
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9276032702237521,
+              "average_precision": 0.9764041234334468
+            },
+            "element_only": {
+              "roc_auc": 0.8783777969018934,
+              "average_precision": 0.9502882285255454
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8717512908777969,
+              "average_precision": 0.9430321438368611
+            }
+          }
+        },
+        {
+          "model_seed": 44,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.895460413080895,
+              "average_precision": 0.9627337369853661
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7713498622589532
+            },
+            "gcn": {
+              "roc_auc": 0.8697719449225473,
+              "average_precision": 0.9472035206344936
+            },
+            "gin": {
+              "roc_auc": 0.8895654044750431,
+              "average_precision": 0.9550919936720335
+            },
+            "attentivefp": {
+              "roc_auc": 0.9231282271944925,
+              "average_precision": 0.9751704591989652
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9234724612736662,
+              "average_precision": 0.9760877681258484
+            },
+            "element_only": {
+              "roc_auc": 0.885735800344234,
+              "average_precision": 0.9536434935454898
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8669320137693632,
+              "average_precision": 0.9280104547383325
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "MoleculeNet BBBP",
+      "split": 1,
+      "split_seed": 142,
+      "epochs": 80,
+      "raw_rows": 2050,
+      "n_total": 1965,
+      "n_positive": 1500,
+      "n_train": 1634,
+      "n_test": 331,
+      "test_prevalence": 0.7129909365558912,
+      "n_train_scaffolds": 816,
+      "n_test_scaffolds": 204,
+      "data_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+      "test_smiles_sha256": "8138480da7e0d75f452346bc64a0df20f31c97d632ca7411ade8f576f4fe0995",
+      "runs": [
+        {
+          "model_seed": 42,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.9292372881355933,
+              "average_precision": 0.9634318081716354
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7129909365558912
+            },
+            "gcn": {
+              "roc_auc": 0.9162132024977699,
+              "average_precision": 0.9512990990758828
+            },
+            "gin": {
+              "roc_auc": 0.9093889384478144,
+              "average_precision": 0.9495571687736521
+            },
+            "attentivefp": {
+              "roc_auc": 0.933385370205174,
+              "average_precision": 0.9633732896355889
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9277207850133808,
+              "average_precision": 0.9614175654888761
+            },
+            "element_only": {
+              "roc_auc": 0.8828501338090989,
+              "average_precision": 0.93832872157109
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8884701159678858,
+              "average_precision": 0.9433117074431687
+            }
+          }
+        },
+        {
+          "model_seed": 43,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.929727921498662,
+              "average_precision": 0.9614585540259079
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7129909365558912
+            },
+            "gcn": {
+              "roc_auc": 0.903456735057984,
+              "average_precision": 0.9466099762157639
+            },
+            "gin": {
+              "roc_auc": 0.9239741302408563,
+              "average_precision": 0.9566868207822414
+            },
+            "attentivefp": {
+              "roc_auc": 0.9203612845673504,
+              "average_precision": 0.9602189476064957
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9119759143621766,
+              "average_precision": 0.9593233929675948
+            },
+            "element_only": {
+              "roc_auc": 0.8748215878679749,
+              "average_precision": 0.9343514951207077
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8726360392506691,
+              "average_precision": 0.9332906166178936
+            }
+          }
+        },
+        {
+          "model_seed": 44,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.926828724353256,
+              "average_precision": 0.9610251755645238
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7129909365558912
+            },
+            "gcn": {
+              "roc_auc": 0.9134924174843889,
+              "average_precision": 0.9506496660562278
+            },
+            "gin": {
+              "roc_auc": 0.929192685102587,
+              "average_precision": 0.9608830075124251
+            },
+            "attentivefp": {
+              "roc_auc": 0.9080508474576271,
+              "average_precision": 0.9501286104731659
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9113068688670829,
+              "average_precision": 0.9546308988359682
+            },
+            "element_only": {
+              "roc_auc": 0.8816012488849242,
+              "average_precision": 0.936550171691362
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8854817127564674,
+              "average_precision": 0.9438122119565966
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "MoleculeNet BBBP",
+      "split": 2,
+      "split_seed": 242,
+      "epochs": 80,
+      "raw_rows": 2050,
+      "n_total": 1965,
+      "n_positive": 1500,
+      "n_train": 1606,
+      "n_test": 359,
+      "test_prevalence": 0.7047353760445683,
+      "n_train_scaffolds": 816,
+      "n_test_scaffolds": 204,
+      "data_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+      "test_smiles_sha256": "b6b63f7bc604993905d87cb9876ee89c7c5dd890df5be569d88b740c32013268",
+      "runs": [
+        {
+          "model_seed": 42,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.9328995450816615,
+              "average_precision": 0.963460600826998
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7047353760445683
+            },
+            "gcn": {
+              "roc_auc": 0.8908755313595346,
+              "average_precision": 0.9350750275526569
+            },
+            "gin": {
+              "roc_auc": 0.9142180624953389,
+              "average_precision": 0.9538703735253413
+            },
+            "attentivefp": {
+              "roc_auc": 0.9112722798120665,
+              "average_precision": 0.9434620548307404
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9089231113431279,
+              "average_precision": 0.9488785282213339
+            },
+            "element_only": {
+              "roc_auc": 0.8805466477738831,
+              "average_precision": 0.937137137317503
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8844619285554479,
+              "average_precision": 0.9312724598868791
+            }
+          }
+        },
+        {
+          "model_seed": 43,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.9370012678052055,
+              "average_precision": 0.9660993003544966
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7047353760445683
+            },
+            "gcn": {
+              "roc_auc": 0.8787568051308823,
+              "average_precision": 0.926498534339956
+            },
+            "gin": {
+              "roc_auc": 0.8753262733984637,
+              "average_precision": 0.9148443518885823
+            },
+            "attentivefp": {
+              "roc_auc": 0.9188045342680289,
+              "average_precision": 0.9496003582290363
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9258520396748453,
+              "average_precision": 0.9469867845136332
+            },
+            "element_only": {
+              "roc_auc": 0.8718584532776493,
+              "average_precision": 0.9331678381093442
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8364717726899843,
+              "average_precision": 0.8989592492311116
+            }
+          }
+        },
+        {
+          "model_seed": 44,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.9337571780147662,
+              "average_precision": 0.9620201388852538
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7047353760445683
+            },
+            "gcn": {
+              "roc_auc": 0.8840890446714893,
+              "average_precision": 0.9335942464558422
+            },
+            "gin": {
+              "roc_auc": 0.9141061973301515,
+              "average_precision": 0.9521141012767975
+            },
+            "attentivefp": {
+              "roc_auc": 0.9172384219554031,
+              "average_precision": 0.94290092237191
+            },
+            "no_bond_features": {
+              "roc_auc": 0.8971026922216422,
+              "average_precision": 0.9393385865046471
+            },
+            "element_only": {
+              "roc_auc": 0.8996010142441645,
+              "average_precision": 0.9435869367377734
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.9041501976284585,
+              "average_precision": 0.9486448646561252
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "MoleculeNet BBBP",
+      "split": 3,
+      "split_seed": 342,
+      "epochs": 80,
+      "raw_rows": 2050,
+      "n_total": 1965,
+      "n_positive": 1500,
+      "n_train": 1503,
+      "n_test": 462,
+      "test_prevalence": 0.7359307359307359,
+      "n_train_scaffolds": 816,
+      "n_test_scaffolds": 204,
+      "data_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+      "test_smiles_sha256": "fe9b2d581016dff94142015259c90b780fc437d8f405b56c9fec80dafd48cfd1",
+      "runs": [
+        {
+          "model_seed": 42,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.8744214079074253,
+              "average_precision": 0.9420342402275635
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7359307359307359
+            },
+            "gcn": {
+              "roc_auc": 0.8720347155255543,
+              "average_precision": 0.9416369854972516
+            },
+            "gin": {
+              "roc_auc": 0.8717454194792672,
+              "average_precision": 0.9466374112317087
+            },
+            "attentivefp": {
+              "roc_auc": 0.861162005785921,
+              "average_precision": 0.9270609765163145
+            },
+            "no_bond_features": {
+              "roc_auc": 0.8701542912246866,
+              "average_precision": 0.9347946332186601
+            },
+            "element_only": {
+              "roc_auc": 0.8240356798457088,
+              "average_precision": 0.9053566440912335
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8317984570877531,
+              "average_precision": 0.9131462405984256
+            }
+          }
+        },
+        {
+          "model_seed": 43,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.8803037608486017,
+              "average_precision": 0.9467572429640393
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7359307359307359
+            },
+            "gcn": {
+              "roc_auc": 0.8572806171648987,
+              "average_precision": 0.9340816685597169
+            },
+            "gin": {
+              "roc_auc": 0.8697203471552555,
+              "average_precision": 0.9425153292031305
+            },
+            "attentivefp": {
+              "roc_auc": 0.8892478302796528,
+              "average_precision": 0.9548423048661847
+            },
+            "no_bond_features": {
+              "roc_auc": 0.8994214079074253,
+              "average_precision": 0.9590152854959516
+            },
+            "element_only": {
+              "roc_auc": 0.8351494696239151,
+              "average_precision": 0.9232178532938229
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8251687560270011,
+              "average_precision": 0.916696446438815
+            }
+          }
+        },
+        {
+          "model_seed": 44,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.8748071359691417,
+              "average_precision": 0.9427074658678876
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7359307359307359
+            },
+            "gcn": {
+              "roc_auc": 0.853182256509161,
+              "average_precision": 0.9344614357934005
+            },
+            "gin": {
+              "roc_auc": 0.8800385728061716,
+              "average_precision": 0.9514616968081182
+            },
+            "attentivefp": {
+              "roc_auc": 0.8763259402121505,
+              "average_precision": 0.9391830992898762
+            },
+            "no_bond_features": {
+              "roc_auc": 0.8803278688524591,
+              "average_precision": 0.9421489882686079
+            },
+            "element_only": {
+              "roc_auc": 0.8349324975891996,
+              "average_precision": 0.9141271633808388
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8400916104146576,
+              "average_precision": 0.9242141577462846
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "MoleculeNet BBBP",
+      "split": 4,
+      "split_seed": 442,
+      "epochs": 80,
+      "raw_rows": 2050,
+      "n_total": 1965,
+      "n_positive": 1500,
+      "n_train": 1605,
+      "n_test": 360,
+      "test_prevalence": 0.7277777777777777,
+      "n_train_scaffolds": 816,
+      "n_test_scaffolds": 204,
+      "data_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+      "test_smiles_sha256": "0eefa33e57a8d04fac5ec3233f84517485c15556f88a05ce9dfc2f01838058fc",
+      "runs": [
+        {
+          "model_seed": 42,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.9270330269512385,
+              "average_precision": 0.968710512322161
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7277777777777777
+            },
+            "gcn": {
+              "roc_auc": 0.9095848262969309,
+              "average_precision": 0.9513581512756586
+            },
+            "gin": {
+              "roc_auc": 0.9183089266240848,
+              "average_precision": 0.9572191691612456
+            },
+            "attentivefp": {
+              "roc_auc": 0.9103248169496806,
+              "average_precision": 0.9516174245122279
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9177247234771772,
+              "average_precision": 0.9571630897614387
+            },
+            "element_only": {
+              "roc_auc": 0.8999649478111855,
+              "average_precision": 0.9448353940715768
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.9155047515189281,
+              "average_precision": 0.95533049901833
+            }
+          }
+        },
+        {
+          "model_seed": 43,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.9366139585605234,
+              "average_precision": 0.9738984337679566
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7277777777777777
+            },
+            "gcn": {
+              "roc_auc": 0.9094679856675495,
+              "average_precision": 0.9530798952230876
+            },
+            "gin": {
+              "roc_auc": 0.9109479669730487,
+              "average_precision": 0.9557114398920036
+            },
+            "attentivefp": {
+              "roc_auc": 0.9324076959027886,
+              "average_precision": 0.9622617377063012
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9296424676740925,
+              "average_precision": 0.9607738426987307
+            },
+            "element_only": {
+              "roc_auc": 0.8934218725658202,
+              "average_precision": 0.9447388556921161
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.9098964013086152,
+              "average_precision": 0.9500422503796407
+            }
+          }
+        },
+        {
+          "model_seed": 44,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.9308108739679078,
+              "average_precision": 0.9708175082108791
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7277777777777777
+            },
+            "gcn": {
+              "roc_auc": 0.909896401308615,
+              "average_precision": 0.9524616397648576
+            },
+            "gin": {
+              "roc_auc": 0.9070922262034585,
+              "average_precision": 0.9478512436209332
+            },
+            "attentivefp": {
+              "roc_auc": 0.9178026172300982,
+              "average_precision": 0.9576395710261276
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9185815547593082,
+              "average_precision": 0.9586561241681486
+            },
+            "element_only": {
+              "roc_auc": 0.9082995793737342,
+              "average_precision": 0.9495675633653984
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.9222425611465961,
+              "average_precision": 0.9566092714136512
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "MoleculeNet BBBP",
+      "split": 5,
+      "split_seed": 542,
+      "epochs": 80,
+      "raw_rows": 2050,
+      "n_total": 1965,
+      "n_positive": 1500,
+      "n_train": 1419,
+      "n_test": 546,
+      "test_prevalence": 0.76007326007326,
+      "n_train_scaffolds": 816,
+      "n_test_scaffolds": 204,
+      "data_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+      "test_smiles_sha256": "7f5ab4b3ef756b5540e5bab90ef18d3eed261b8d935180d0399ecd2cff14afdb",
+      "runs": [
+        {
+          "model_seed": 42,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.8763818633311873,
+              "average_precision": 0.9469033221879284
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.76007326007326
+            },
+            "gcn": {
+              "roc_auc": 0.8624022808792422,
+              "average_precision": 0.9366066211927597
+            },
+            "gin": {
+              "roc_auc": 0.8991170790030351,
+              "average_precision": 0.9623195197451504
+            },
+            "attentivefp": {
+              "roc_auc": 0.8923572151200221,
+              "average_precision": 0.959558846590769
+            },
+            "no_bond_features": {
+              "roc_auc": 0.8851558907385266,
+              "average_precision": 0.9520753709614649
+            },
+            "element_only": {
+              "roc_auc": 0.8457923296238388,
+              "average_precision": 0.937139934729642
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.836595235905454,
+              "average_precision": 0.9307737748698771
+            }
+          }
+        },
+        {
+          "model_seed": 43,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.8757748551457738,
+              "average_precision": 0.9477496872595457
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.76007326007326
+            },
+            "gcn": {
+              "roc_auc": 0.854106502345259,
+              "average_precision": 0.9282909347120922
+            },
+            "gin": {
+              "roc_auc": 0.8853950151752046,
+              "average_precision": 0.9541209077882902
+            },
+            "attentivefp": {
+              "roc_auc": 0.8932493332107055,
+              "average_precision": 0.9613436246017439
+            },
+            "no_bond_features": {
+              "roc_auc": 0.8845120941782396,
+              "average_precision": 0.9556512274130113
+            },
+            "element_only": {
+              "roc_auc": 0.7824427480916031,
+              "average_precision": 0.9129257039337741
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8493056194242619,
+              "average_precision": 0.9431783707429551
+            }
+          }
+        },
+        {
+          "model_seed": 44,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.8745056562126368,
+              "average_precision": 0.9466421083386739
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.76007326007326
+            },
+            "gcn": {
+              "roc_auc": 0.8585946840798309,
+              "average_precision": 0.9219337834557404
+            },
+            "gin": {
+              "roc_auc": 0.8917961924032006,
+              "average_precision": 0.9559887156728124
+            },
+            "attentivefp": {
+              "roc_auc": 0.886811367607836,
+              "average_precision": 0.9590418190606413
+            },
+            "no_bond_features": {
+              "roc_auc": 0.8914834912167755,
+              "average_precision": 0.9593487060368707
+            },
+            "element_only": {
+              "roc_auc": 0.8519543824151568,
+              "average_precision": 0.9453155560069397
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8404948036420491,
+              "average_precision": 0.9376416910890597
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "MoleculeNet BBBP",
+      "split": 6,
+      "split_seed": 642,
+      "epochs": 80,
+      "raw_rows": 2050,
+      "n_total": 1965,
+      "n_positive": 1500,
+      "n_train": 1505,
+      "n_test": 460,
+      "test_prevalence": 0.8434782608695652,
+      "n_train_scaffolds": 816,
+      "n_test_scaffolds": 204,
+      "data_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+      "test_smiles_sha256": "08825b5b28712bf05346c53dc5a7992bfcb26c718aaf4c958438eea843b26393",
+      "runs": [
+        {
+          "model_seed": 42,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.8871527777777778,
+              "average_precision": 0.9678526532691738
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.8434782608695652
+            },
+            "gcn": {
+              "roc_auc": 0.8811390320733105,
+              "average_precision": 0.9693291106729123
+            },
+            "gin": {
+              "roc_auc": 0.8870811855670103,
+              "average_precision": 0.9667238814932745
+            },
+            "attentivefp": {
+              "roc_auc": 0.8983927548682704,
+              "average_precision": 0.9738281057555469
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9064110824742267,
+              "average_precision": 0.9745322842741007
+            },
+            "element_only": {
+              "roc_auc": 0.8726016609392898,
+              "average_precision": 0.969155393800971
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8595002863688431,
+              "average_precision": 0.963529649670927
+            }
+          }
+        },
+        {
+          "model_seed": 43,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.8845038659793814,
+              "average_precision": 0.9668123394596284
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.8434782608695652
+            },
+            "gcn": {
+              "roc_auc": 0.8712951030927836,
+              "average_precision": 0.9667886016831256
+            },
+            "gin": {
+              "roc_auc": 0.9095611397479955,
+              "average_precision": 0.9750577475548978
+            },
+            "attentivefp": {
+              "roc_auc": 0.8953142898052692,
+              "average_precision": 0.9737282163011142
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9142862256586484,
+              "average_precision": 0.9791775246486943
+            },
+            "element_only": {
+              "roc_auc": 0.8482245131729669,
+              "average_precision": 0.9576204230582945
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8503364833906071,
+              "average_precision": 0.9603022260337719
+            }
+          }
+        },
+        {
+          "model_seed": 44,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.8846828465063001,
+              "average_precision": 0.9645378634479786
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.8434782608695652
+            },
+            "gcn": {
+              "roc_auc": 0.8919136597938144,
+              "average_precision": 0.9738241776925274
+            },
+            "gin": {
+              "roc_auc": 0.8915199026345935,
+              "average_precision": 0.9685734955216612
+            },
+            "attentivefp": {
+              "roc_auc": 0.9176152634593356,
+              "average_precision": 0.9795631833041527
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9026524914089348,
+              "average_precision": 0.974720615018088
+            },
+            "element_only": {
+              "roc_auc": 0.8694516036655212,
+              "average_precision": 0.9685883881217188
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8602162084765177,
+              "average_precision": 0.9647625142037259
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "MoleculeNet BBBP",
+      "split": 7,
+      "split_seed": 742,
+      "epochs": 80,
+      "raw_rows": 2050,
+      "n_total": 1965,
+      "n_positive": 1500,
+      "n_train": 1633,
+      "n_test": 332,
+      "test_prevalence": 0.7951807228915663,
+      "n_train_scaffolds": 816,
+      "n_test_scaffolds": 204,
+      "data_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+      "test_smiles_sha256": "0dabb2e04f06d2aa4ed76a0c54591957c623c6808a8610a1164183e4edda6fa6",
+      "runs": [
+        {
+          "model_seed": 42,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.9199253565062389,
+              "average_precision": 0.9751091557780983
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7951807228915663
+            },
+            "gcn": {
+              "roc_auc": 0.9116254456327986,
+              "average_precision": 0.9757741286577983
+            },
+            "gin": {
+              "roc_auc": 0.9052751782531194,
+              "average_precision": 0.9695191749765553
+            },
+            "attentivefp": {
+              "roc_auc": 0.932681595365419,
+              "average_precision": 0.9807668049592561
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9126281194295901,
+              "average_precision": 0.9725086241367632
+            },
+            "element_only": {
+              "roc_auc": 0.8907921122994653,
+              "average_precision": 0.9593399751477076
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8861129679144386,
+              "average_precision": 0.9566303602829908
+            }
+          }
+        },
+        {
+          "model_seed": 43,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.9201481729055259,
+              "average_precision": 0.9729716732484737
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7951807228915663
+            },
+            "gcn": {
+              "roc_auc": 0.9072805258467023,
+              "average_precision": 0.9716548273485925
+            },
+            "gin": {
+              "roc_auc": 0.9128509358288771,
+              "average_precision": 0.9708634127040245
+            },
+            "attentivefp": {
+              "roc_auc": 0.924325980392157,
+              "average_precision": 0.979033339590285
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9249387254901962,
+              "average_precision": 0.9776349664232846
+            },
+            "element_only": {
+              "roc_auc": 0.8832163547237076,
+              "average_precision": 0.9576399178403052
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8773674242424243,
+              "average_precision": 0.9603593320578381
+            }
+          }
+        },
+        {
+          "model_seed": 44,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.9228219696969697,
+              "average_precision": 0.9743830308384254
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7951807228915663
+            },
+            "gcn": {
+              "roc_auc": 0.8907364081996435,
+              "average_precision": 0.9667133006956816
+            },
+            "gin": {
+              "roc_auc": 0.905832219251337,
+              "average_precision": 0.9701972749257761
+            },
+            "attentivefp": {
+              "roc_auc": 0.9210951426024956,
+              "average_precision": 0.976250153940801
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9126281194295901,
+              "average_precision": 0.9712904251628738
+            },
+            "element_only": {
+              "roc_auc": 0.8806539661319074,
+              "average_precision": 0.9585770887577381
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8903464795008913,
+              "average_precision": 0.963459073129947
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "MoleculeNet BBBP",
+      "split": 8,
+      "split_seed": 842,
+      "epochs": 80,
+      "raw_rows": 2050,
+      "n_total": 1965,
+      "n_positive": 1500,
+      "n_train": 1503,
+      "n_test": 462,
+      "test_prevalence": 0.7857142857142857,
+      "n_train_scaffolds": 816,
+      "n_test_scaffolds": 204,
+      "data_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+      "test_smiles_sha256": "ff57a131449d194d59a8ae47e88a39c7e57f2c76492fdca60c278ef06f1936f3",
+      "runs": [
+        {
+          "model_seed": 42,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.8668085816846147,
+              "average_precision": 0.9349057034750472
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7857142857142857
+            },
+            "gcn": {
+              "roc_auc": 0.8331107215404736,
+              "average_precision": 0.9205673468095965
+            },
+            "gin": {
+              "roc_auc": 0.8836992514678466,
+              "average_precision": 0.9586857897108627
+            },
+            "attentivefp": {
+              "roc_auc": 0.8622172134568828,
+              "average_precision": 0.9360735350731468
+            },
+            "no_bond_features": {
+              "roc_auc": 0.8823635807106882,
+              "average_precision": 0.948950730522591
+            },
+            "element_only": {
+              "roc_auc": 0.82601497064307,
+              "average_precision": 0.943386331291821
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8335559451261931,
+              "average_precision": 0.9394496876682443
+            }
+          }
+        },
+        {
+          "model_seed": 43,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.8670868464256893,
+              "average_precision": 0.9398040243509242
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7857142857142857
+            },
+            "gcn": {
+              "roc_auc": 0.8147730751036537,
+              "average_precision": 0.9089503131484662
+            },
+            "gin": {
+              "roc_auc": 0.886175807663411,
+              "average_precision": 0.9634528853904079
+            },
+            "attentivefp": {
+              "roc_auc": 0.896082032445669,
+              "average_precision": 0.9584545711459473
+            },
+            "no_bond_features": {
+              "roc_auc": 0.8995325152349946,
+              "average_precision": 0.9584088772932413
+            },
+            "element_only": {
+              "roc_auc": 0.8015833263767148,
+              "average_precision": 0.90983875642083
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8146339427331164,
+              "average_precision": 0.9215061975090082
+            }
+          }
+        },
+        {
+          "model_seed": 44,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.8579875893925482,
+              "average_precision": 0.9373817182229127
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.7857142857142857
+            },
+            "gcn": {
+              "roc_auc": 0.8239836380332248,
+              "average_precision": 0.9165194145430976
+            },
+            "gin": {
+              "roc_auc": 0.8567075715836047,
+              "average_precision": 0.9486513810155184
+            },
+            "attentivefp": {
+              "roc_auc": 0.8819183571249687,
+              "average_precision": 0.9582557827456439
+            },
+            "no_bond_features": {
+              "roc_auc": 0.8751286974427471,
+              "average_precision": 0.9523418615492779
+            },
+            "element_only": {
+              "roc_auc": 0.8734591089962992,
+              "average_precision": 0.955856587498477
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8526727328380221,
+              "average_precision": 0.9515260575449986
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "MoleculeNet BBBP",
+      "split": 9,
+      "split_seed": 942,
+      "epochs": 80,
+      "raw_rows": 2050,
+      "n_total": 1965,
+      "n_positive": 1500,
+      "n_train": 1616,
+      "n_test": 349,
+      "test_prevalence": 0.8166189111747851,
+      "n_train_scaffolds": 816,
+      "n_test_scaffolds": 204,
+      "data_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+      "test_smiles_sha256": "594980b514a9887e1a6e44c06ed1eeae4f3b365350005638adbfbc6db6046387",
+      "runs": [
+        {
+          "model_seed": 42,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.920531798245614,
+              "average_precision": 0.9795059290834369
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.8166189111747851
+            },
+            "gcn": {
+              "roc_auc": 0.8551809210526315,
+              "average_precision": 0.9504001004646342
+            },
+            "gin": {
+              "roc_auc": 0.9153234649122807,
+              "average_precision": 0.9721259333942647
+            },
+            "attentivefp": {
+              "roc_auc": 0.9168585526315789,
+              "average_precision": 0.9711136506367096
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9125274122807017,
+              "average_precision": 0.9711708832667127
+            },
+            "element_only": {
+              "roc_auc": 0.8814418859649122,
+              "average_precision": 0.9578927050737178
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8933388157894737,
+              "average_precision": 0.9631337160281053
+            }
+          }
+        },
+        {
+          "model_seed": 43,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.9279879385964912,
+              "average_precision": 0.9819384812356936
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.8166189111747851
+            },
+            "gcn": {
+              "roc_auc": 0.8475054824561403,
+              "average_precision": 0.944127492174203
+            },
+            "gin": {
+              "roc_auc": 0.8719572368421052,
+              "average_precision": 0.9503311921307129
+            },
+            "attentivefp": {
+              "roc_auc": 0.9253563596491228,
+              "average_precision": 0.9765221389706195
+            },
+            "no_bond_features": {
+              "roc_auc": 0.9257401315789474,
+              "average_precision": 0.9799785671115759
+            },
+            "element_only": {
+              "roc_auc": 0.8905975877192982,
+              "average_precision": 0.9622065938326069
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.8740953947368423,
+              "average_precision": 0.9558177324776194
+            }
+          }
+        },
+        {
+          "model_seed": 44,
+          "metrics": {
+            "random_forest": {
+              "roc_auc": 0.9320449561403509,
+              "average_precision": 0.9833909034426433
+            },
+            "class_prior": {
+              "roc_auc": 0.5,
+              "average_precision": 0.8166189111747851
+            },
+            "gcn": {
+              "roc_auc": 0.8645559210526316,
+              "average_precision": 0.9538926645332872
+            },
+            "gin": {
+              "roc_auc": 0.9169133771929825,
+              "average_precision": 0.9728275060506494
+            },
+            "attentivefp": {
+              "roc_auc": 0.9126370614035088,
+              "average_precision": 0.9747232370557503
+            },
+            "no_bond_features": {
+              "roc_auc": 0.8831414473684212,
+              "average_precision": 0.9659441231551398
+            },
+            "element_only": {
+              "roc_auc": 0.9049616228070175,
+              "average_precision": 0.968220964069302
+            },
+            "element_only_no_bonds": {
+              "roc_auc": 0.9064418859649123,
+              "average_precision": 0.964152654699097
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
