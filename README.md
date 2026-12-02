@@ -50,6 +50,23 @@ Random Forest outperformed all graph models under the prespecified settings. Att
 
 The [full per-split records](reports/summary.json) and [CSV table](reports/per_split.csv) are retained in the repository. The SVG plots are drawn from these verified run records; the workflow also produces PNG plots in its result artifact.
 
+## Training duration and inner scaffold validation
+
+The follow-up experiment compares training budgets of 20, 40 and 80 epochs. For each of the ten original outer holdouts, the outer training set is partitioned again by scaffold group (starting seeds 10042 + 100i). The inner fitting, inner validation and outer test scaffold sets are mutually disjoint.
+
+Each graph model is trained for 80 epochs on inner fitting molecules. Training BCE loss, validation ROC-AUC and validation average precision are recorded after each epoch. Among the three prespecified budgets, the one with highest inner validation average precision is selected (ties favor the shorter schedule). A new model is then trained from scratch on the full outer training set for the selected number of epochs and evaluated on the outer test set. The same settings and seed as in the fixed-20 benchmark are used. The selected-epoch policy is compared against the original fixed-20 results on identical test molecules, checked by SHA-256 hashes.
+
+The outer test results were already observed in the initial benchmark. Consequently, this is an exploratory follow-up, not a fresh confirmatory test. Inner validation curves are not test learning curves; their variability is descriptive across overlapping partitions.
+
+```bash
+for i in {0..9}; do
+  python scripts/learning_curves.py --split "$i" --output "results/curve-$i.json"
+done
+python scripts/aggregate_curves.py --input results --output results
+```
+
+The [learning-curve workflow](.github/workflows/learning-curves.yml) runs this analysis automatically. Follow-up scores are pending verification.
+
 ## Limitations
 
 Fixed settings do not establish optimal architecture performance. GCN and GIN do not use explicit bond attributes, unlike AttentiveFP, so the comparison mixes architectural and feature differences. The models do not use conformers or stereochemical atom features. Repeated scaffold holdouts overlap, and the observed standard deviations are not confidence intervals. No external dataset is used. Average precision depends on class prevalence. Results on BACE do not imply performance on unrelated targets or prospective screening.
