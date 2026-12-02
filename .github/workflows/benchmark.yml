@@ -2,10 +2,14 @@ name: Graph benchmark
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'README.md'
-      - 'reports/**'
-      - 'figures/**'
+    paths:
+      - 'src/**'
+      - 'scripts/evaluate.py'
+      - 'scripts/aggregate.py'
+      - 'scripts/download_bace.py'
+      - 'tests/test_graphs.py'
+      - 'requirements.txt'
+      - '.github/workflows/benchmark.yml'
   workflow_dispatch:
 permissions:
   contents: read
