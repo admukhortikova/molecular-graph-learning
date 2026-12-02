@@ -107,7 +107,28 @@ done
 python scripts/aggregate_ablation.py --input results --output results
 ```
 
-The [ablation workflow](.github/workflows/ablation.yml) executes the experiment and stores per-seed scores, paired contrasts and plots. The [current run](https://github.com/admukhortikova/molecular-graph-learning/actions/runs/46921260208) has been submitted; numerical results are pending verification.
+The [ablation workflow](.github/workflows/ablation.yml) executes the experiment and stores per-seed scores, paired contrasts and plots. The [completed run](https://github.com/admukhortikova/molecular-graph-learning/actions/runs/46921260208) completed all 120 fits and aggregation successfully. Twelve tests passed in each training job. Data and outer test hashes match the original benchmark. Results below are means ± sample SD across ten scaffold splits after averaging the three training seeds within each split.
+
+| Variant | ROC-AUC | Average precision |
+| --- | ---: | ---: |
+| Full | 0.851 ± 0.021 | 0.794 ± 0.036 |
+| No bond features | 0.849 ± 0.021 | 0.793 ± 0.036 |
+| Element only | 0.785 ± 0.039 | 0.690 ± 0.052 |
+| Both masked | 0.776 ± 0.035 | 0.672 ± 0.044 |
+
+| Paired contrast (variant minus full) | ΔROC-AUC | ΔAP |
+| --- | ---: | ---: |
+| No bond features | -0.002 ± 0.006 | -0.001 ± 0.009 |
+| Element only | -0.066 ± 0.037 | -0.104 ± 0.043 |
+| Both masked | -0.075 ± 0.030 | -0.123 ± 0.030 |
+
+Masking supplementary atom channels lowered ROC-AUC and AP on every split, even when bond features were retained. With full atom features, masking explicit bond channels had little average effect (−0.002 ROC-AUC and −0.001 AP), with mixed split-level differences. Masking both groups had the largest average loss. This does not show that chemical bonds are unimportant: connectivity and correlated atom descriptors remain available. Nor does it identify which individual atom descriptor matters most. The full 80-epoch, three-seed protocol reached 0.851 ROC-AUC and 0.794 AP; the original Random Forest mean remains higher (0.881, 0.837). The full-feature ablation setting differs from the earlier validation-selected schedule, so their scores are not a controlled comparison of a single change.
+
+![ROC-AUC feature ablation](figures/ablation_roc_auc.svg)
+
+![Average precision feature ablation](figures/ablation_average_precision.svg)
+
+The [complete JSON report](reports/ablation_summary.json) includes paired effects and the interaction contrast. The [per-seed CSV](reports/ablation_per_seed.csv) retains all 120 fits.
 
 ## Limitations
 
