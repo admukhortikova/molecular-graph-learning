@@ -65,7 +65,23 @@ done
 python scripts/aggregate_curves.py --input results --output results
 ```
 
-The [learning-curve workflow](.github/workflows/learning-curves.yml) runs this analysis automatically. Follow-up scores are pending verification.
+The [learning-curve workflow](.github/workflows/learning-curves.yml) runs this analysis automatically. The [completed follow-up run](https://github.com/admukhortikova/molecular-graph-learning/actions/runs/46919726126) completed all ten holdouts and aggregation successfully; seven tests passed in the training jobs. The results use the same outer test molecules as the original benchmark (verified hashes).
+
+| Model | Epochs selected (20 / 40 / 80) | Outer ROC-AUC | Outer AP | Mean paired ΔROC-AUC vs 20 | Mean paired ΔAP vs 20 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GCN | 3 / 1 / 6 | 0.754 ± 0.051 | 0.654 ± 0.109 | +0.063 | +0.046 |
+| GIN | 0 / 0 / 10 | 0.833 ± 0.031 | 0.745 ± 0.036 | +0.080 | +0.095 |
+| AttentiveFP | 2 / 1 / 7 | 0.828 ± 0.032 | 0.771 ± 0.047 | +0.039 | +0.042 |
+
+All three graph models improved on average relative to their earlier fixed-20 runs. GIN selected 80 epochs on all ten inner validations and achieved the highest mean outer ROC-AUC among graph models, whereas AttentiveFP achieved the highest mean outer average precision. Neither exceeded the original Random Forest mean (0.881 ROC-AUC, 0.837 AP). These observations support training duration as one contributor to the initial gap, not as its sole cause. A repeated fixed-20 run with unchanged test partitions showed metric differences up to 0.0092, so small improvements should not be attributed exclusively to training duration. The comparison is exploratory, and uncertainty across overlapping splits is descriptive rather than inferential.
+
+![Training loss](figures/learning_train_loss.svg)
+
+![Inner validation AP](figures/learning_validation_ap.svg)
+
+![Inner validation ROC-AUC](figures/learning_validation_auc.svg)
+
+The [complete learning histories and metrics](reports/learning_summary.json) are retained in the repository.
 
 ## Limitations
 
