@@ -1,0 +1,60 @@
+name: Graph benchmark
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'reports/**'
+      - 'figures/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        split: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+      - name: Test graph models
+        run: python -m pytest -q
+      - name: Download data
+        run: python scripts/download_bace.py
+      - name: Train and evaluate
+        run: python scripts/evaluate.py --split ${{ matrix.split }} --epochs 20 --output results/split-${{ matrix.split }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: split-${{ matrix.split }}
+          path: results/split-${{ matrix.split }}.json
+          if-no-files-found: error
+  summarize:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 matplotlib==3.9.4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: split-*
+          path: split-results
+      - run: python scripts/aggregate.py --input split-results --output results --expected 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graph-benchmark-results
+          path: results/
+          if-no-files-found: error

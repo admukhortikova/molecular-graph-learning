@@ -1,3 +1,46 @@
 # Molecular graph learning on BACE
 
-A benchmark of graph neural networks and a Morgan fingerprint Random Forest baseline on matched scaffold-group holdouts from MoleculeNet BACE. Experimental results are pending execution.
+A small benchmark comparing graph neural networks against a Morgan-fingerprint Random Forest baseline on the public MoleculeNet BACE classification dataset. This is a separate study on public data, not a reproduction of the original MSc thesis.
+
+## Method
+
+- Reuse the canonicalization, conflicting-label removal, Morgan fingerprint and scaffold-group splitting protocol from [Molecular ML Baselines](https://github.com/admukhortikova/molecular-ml-baselines).
+- Evaluate ten matched scaffold-group holdouts, using starting split seeds 42 + 100i, i = 0, ..., 9, with both classes in train and test. About 20% of scaffold groups are held out per split.
+- Compare GCN and GIN (three message-passing layers with mean pooling), AttentiveFP (two atom layers and two molecular attention timesteps), Random Forest (300 trees, minimum leaf size 2) and a class-prior baseline.
+- Atom features encode element, degree, formal charge, aromaticity, ring membership and hydrogen count. AttentiveFP additionally consumes bond type, conjugation and ring features; GCN and GIN use untyped connectivity.
+- Graph models use 48 hidden units, Adam (learning rate 0.001, weight decay 0.00001), batch size 64, dropout 0.2 and 20 fixed epochs. All graph training occurs on training molecules only, with no test-based checkpoint selection or hyperparameter tuning. Seed 42 is fixed for model training.
+- Measure ROC-AUC and average precision on the held-out scaffolds. Report per-split values and mean ± sample standard deviation across overlapping holdouts.
+
+## Reproduce
+
+Python 3.11; CPU training is sufficient. Install PyTorch separately from the CPU wheel index.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python -m pytest -q
+python scripts/download_bace.py
+for i in {0..9}; do
+  python scripts/evaluate.py --split "$i" --epochs 20 --output "results/split-$i.json"
+done
+python scripts/aggregate.py --input results --output results --expected 10
+```
+
+The [Actions workflow](.github/workflows/benchmark.yml) executes the ten splits in parallel and aggregates their metrics and plots only if all ten jobs succeed.
+
+## Results
+
+Full benchmark pending successful execution. No estimated scores are reported.
+
+## Limitations
+
+Fixed settings do not establish optimal architecture performance. GCN and GIN do not use explicit bond attributes, unlike AttentiveFP, so the comparison mixes architectural and feature differences. The models do not use conformers or stereochemical atom features. Repeated scaffold holdouts overlap, and the observed standard deviations are not confidence intervals. No external dataset is used. Average precision depends on class prevalence. Results on BACE do not imply performance on unrelated targets or prospective screening.
+
+## References
+
+- Wu et al. (2018). MoleculeNet: a benchmark for molecular machine learning. https://doi.org/10.1039/C7SC02664A
+- Kipf and Welling (2017). Semi-Supervised Classification with Graph Convolutional Networks. https://arxiv.org/abs/1609.02907
+- Xu et al. (2019). How Powerful are Graph Neural Networks? https://arxiv.org/abs/1810.00826
+- Xiong et al. (2020). Pushing the Boundaries of Molecular Representation for Drug Discovery with the Graph Attention Mechanism. https://doi.org/10.1021/acs.jmedchem.9b00959
