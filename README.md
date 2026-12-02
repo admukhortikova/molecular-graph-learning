@@ -130,9 +130,28 @@ Masking supplementary atom channels lowered ROC-AUC and AP on every split, even 
 
 The [complete JSON report](reports/ablation_summary.json) includes paired effects and the interaction contrast. The [per-seed CSV](reports/ablation_per_seed.csv) retains all 120 fits.
 
+## Cross-dataset replication: BBBP
+
+The [MoleculeNet BBBP dataset](https://github.com/deepchem/deepchem/blob/master/deepchem/molnet/load_function/bbbp_datasets.py) provides molecular SMILES and binary blood–brain barrier penetration labels (`p_np`). This experiment tests whether the qualitative BACE observations replicate on a different molecular property prediction task. Models are trained from scratch on BBBP; this is **not** transfer learning or external validation of the original BACE-trained predictors.
+
+The source CSV is downloaded from the upstream DeepChem location. Rows with invalid structures or labels are excluded, SMILES are canonicalized, duplicates and conflicting labels are handled as in the BACE benchmark, and empty graphs are removed. The data hash, sample counts and split-specific class prevalence are recorded.
+
+The evaluation settings are fixed before inspecting BBBP test scores: ten scaffold-group holdouts (starting seeds 42 + 100i), three paired model seeds (42, 43, 44), 80 fixed epochs for GNNs, one CPU thread and deterministic PyTorch operations. GCN, GIN and AttentiveFP are compared with a 300-tree Morgan Random Forest and the class-prior baseline. The same three AttentiveFP feature masks from the BACE ablation are evaluated on each split. There are 180 graph fits and 30 forest fits; the full AttentiveFP fit is shared between the model comparison and ablation. All variants use the same train/test molecules within each holdout. Scores are averaged over training seeds within each split before computing summary statistics across splits.
+
+The two datasets have different endpoints, compositions and class prevalences, so absolute AP values should not be directly interpreted as cross-task performance improvements. Scaffold holdouts can overlap across repetitions. This is a replication of the experimental protocol on a second dataset, not evidence of clinical performance or generalization of a trained BACE model to BBBP. No optimization based on BBBP test scores is planned.
+
+```bash
+for i in {0..9}; do
+  python scripts/bbbp.py --split "$i" --output "results/bbbp-$i.json"
+done
+python scripts/aggregate_bbbp.py --input results --output results
+```
+
+The [BBBP workflow](.github/workflows/bbbp.yml) automatically runs the experiment and aggregates per-seed records, paired ablation effects and plots. The [submitted run](https://github.com/admukhortikova/molecular-graph-learning/actions/runs/46927395099) is pending verification; no numerical BBBP results are reported yet.
+
 ## Limitations
 
-Fixed settings do not establish optimal architecture performance. GCN and GIN do not use explicit bond attributes, unlike AttentiveFP, so the comparison mixes architectural and feature differences. The models do not use conformers or stereochemical atom features. Repeated scaffold holdouts overlap, and the observed standard deviations are not confidence intervals. No external dataset is used. Average precision depends on class prevalence. Results on BACE do not imply performance on unrelated targets or prospective screening.
+Fixed settings do not establish optimal architecture performance. GCN and GIN do not use explicit bond attributes, unlike AttentiveFP, so the comparison mixes architectural and feature differences. The models do not use conformers or stereochemical atom features. Repeated scaffold holdouts overlap, and the observed standard deviations are not confidence intervals. The BBBP replication uses a different endpoint, not an independent validation cohort for BACE. Average precision depends on class prevalence. Results on BACE do not imply performance on unrelated targets or prospective screening.
 
 ## References
 
